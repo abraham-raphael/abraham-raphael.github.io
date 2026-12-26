@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Verifying payment webhooks in C# | Abraham Raphael</title>
+<link rel="canonical" href="https://abrahamraphael.is-a.dev/work/paystack-webhooks.html">
+<meta property="og:title" content="Verifying payment webhooks in C# | Abraham Raphael">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://abrahamraphael.is-a.dev/work/paystack-webhooks.html">
+<meta property="og:image" content="https://abrahamraphael.is-a.dev/img/social.png">
+<meta property="og:description" content="Code sample: checking Paystack webhook signatures in a C# Clean Architecture payment service, and the one change I would make on review.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Code sample: checking Paystack webhook signatures in a C# Clean Architecture payment service, and the one change I would make on review.">
 <meta name="theme-color" content="#0e1a24">
 <link rel="icon" href="../img/mark.svg" type="image/svg+xml">
@@ -20,7 +27,7 @@
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Menu</button>
     <nav id="site-nav" aria-label="Main">
       <ul>
-        <li><a href="../index.html#work" aria-current="page">Work</a></li>
+        <li><a href="../index.html#work">Work</a></li>
         <li><a href="../index.html#about">About</a></li>
         <li><a href="../index.html#contact">Contact</a></li>
       </ul>
@@ -34,10 +41,10 @@
     <a class="back" href="../index.html#work">&larr; All work</a>
     <p class="kicker">Code sample &middot; C#, .NET</p>
     <h1>Verifying payment webhooks in C#</h1>
-    <p class="lede">A school payment service I built in December 2025 with Clean Architecture: fees in through Paystack, staff salaries out. Here is the code that decides whether a payment notification is genuine, and the change I would make to it today.</p>
+    <p class="lede">A personal practice project from December 2025, never deployed: a school payment service in C# with Clean Architecture, designed to take fees in through Paystack and pay staff salaries out. Here is the code that decides whether a payment notification is genuine, and the change I would make to it today.</p>
 
     <dl class="facts">
-      <dt>Project</dt><dd>School payment service, my own; the code is public</dd>
+      <dt>Project</dt><dd>Personal practice project, not deployed; the code is public</dd>
       <dt>Stack</dt><dd>C#, ASP.NET Core, MediatR, MassTransit, Entity Framework Core, SQL Server, Paystack</dd>
       <dt>Code</dt><dd><a href="https://github.com/abraham-raphael/Payment_Service" rel="noopener">github.com/abraham-raphael/Payment_Service</a></dd>
     </dl>
