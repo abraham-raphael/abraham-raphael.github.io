@@ -4,40 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Verifying payment webhooks in C# | Abraham Raphael</title>
+<link rel="canonical" href="https://abrahamraphael.is-a.dev/work/paystack-webhooks.html">
+<meta property="og:title" content="Verifying payment webhooks in C# | Abraham Raphael">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://abrahamraphael.is-a.dev/work/paystack-webhooks.html">
+<meta property="og:image" content="https://abrahamraphael.is-a.dev/img/social.png">
+<meta property="og:description" content="Code sample: checking Paystack webhook signatures in a C# Clean Architecture payment service, and the one change I would make on review.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Code sample: checking Paystack webhook signatures in a C# Clean Architecture payment service, and the one change I would make on review.">
-<meta name="theme-color" content="#0e1a24">
+<meta name="theme-color" content="#fbfcfe">
 <link rel="icon" href="../img/mark.svg" type="image/svg+xml">
-<link rel="preload" href="../fonts/IBMPlexSans-var.woff2" as="font" type="font/woff2" crossorigin>
-<script>(function(){var d=document.documentElement;d.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){d.setAttribute("data-theme",t);}}catch(e){}})();</script>
+<link rel="preload" href="../fonts/Newsreader-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="../css/style.css">
 <script src="../js/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
-  <div class="wrap head">
-    <a class="brand" href="../index.html"><img src="../img/mark.svg" alt="" width="28" height="28">Abraham Raphael <span class="tag">/measured</span></a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Menu</button>
-    <nav id="site-nav" aria-label="Main">
-      <ul>
-        <li><a href="../index.html#work" aria-current="page">Work</a></li>
-        <li><a href="../index.html#about">About</a></li>
-        <li><a href="../index.html#contact">Contact</a></li>
-      </ul>
-    </nav>
-    <button class="theme-toggle" type="button" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg><span class="mode">system</span></button>
+  <div class="page">
+    <a class="brand" href="../">Abraham Raphael</a>
+    <nav aria-label="Main"><ul>
+      <li><a href="../#writing" aria-current="page">Case studies</a></li>
+      <li><a href="../#clients">Clients</a></li>
+      <li><a href="../#teaching">Teaching</a></li>
+      <li><a href="../cv.html">CV</a></li>
+      <li><a href="../#contact">Contact</a></li>
+    </ul></nav>
   </div>
 </header>
 
 <main id="main">
-  <div class="wrap article">
-    <a class="back" href="../index.html#work">&larr; All work</a>
+  <div class="page"><div class="article">
+    <a class="back" href="../#writing">&larr; All case studies</a>
     <p class="kicker">Code sample &middot; C#, .NET</p>
     <h1>Verifying payment webhooks in C#</h1>
-    <p class="lede">A school payment service I built in December 2025 with Clean Architecture: fees in through Paystack, staff salaries out. Here is the code that decides whether a payment notification is genuine, and the change I would make to it today.</p>
+    <p class="lede">A personal practice project from December 2025, never deployed:<button class="tick" type="button" aria-expanded="false" aria-controls="n-w4" aria-label="How this was checked" title="How this was checked"><svg viewBox="0 0 22 20" aria-hidden="true"><path d="M2 11.2C4.1 12.6 6 15 7.4 17.6 9.9 11 14.2 5.3 20.3 1.6"/></svg></button><span class="note" id="n-w4">It was never given a live address or used to take real payments.</span> a school payment service in C# with Clean Architecture, designed to take fees in through Paystack and pay staff salaries out. Here is the code that decides whether a payment notification is genuine, and the change I would make to it today.</p>
 
     <dl class="facts">
-      <dt>Project</dt><dd>School payment service, my own; the code is public</dd>
+      <dt>Project</dt><dd>Personal practice project, not deployed; the code is public</dd>
       <dt>Stack</dt><dd>C#, ASP.NET Core, MediatR, MassTransit, Entity Framework Core, SQL Server, Paystack</dd>
       <dt>Code</dt><dd><a href="https://github.com/abraham-raphael/Payment_Service" rel="noopener">github.com/abraham-raphael/Payment_Service</a></dd>
     </dl>
@@ -89,16 +94,14 @@
     <p>Two smaller changes would follow. Salary transfers are matched to the ledger with <code>Contains</code> on a description, where an exact reference column would be safer. And the success event is published after the database save in a separate step, which can lose the event if the process stops in between; a transactional outbox, the pattern I use in the <a href="ticketing-service.html">ticketing service</a>, closes that gap.</p>
 
     <div class="next">
-      <p><strong>Back to:</strong> <a href="../index.html#work">All work</a></p>
+      <p><strong>Back to:</strong> <a href="../#writing">All work</a></p>
     </div>
   </div>
+</div>
 </main>
 
-<a class="to-top" href="#main" aria-label="Back to top" hidden>&uarr;</a>
 <footer class="site">
-  <div class="wrap">
-    <p>&copy; <span data-year>2026</span> Abraham Raphael &middot; <a href="../index.html#contact">Contact</a></p>
-  </div>
+  <div class="page"><p>&copy; 2026 Abraham Raphael &middot; Owerri, Nigeria &middot; <a href="../#contact">Contact</a></p></div>
 </footer>
 </body>
 </html>
